@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="login-background">
+    <div style="background: #fff; padding: 40px; border-radius: 4px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); width: 100%; max-width: 400px; text-align: center;">
+
+        <h2 style="margin-top: 0; font-size: 24px;">РАСТАУ</h2>
+        <p style="color: #666; font-size: 14px; margin-bottom: 30px;">
+            Поштаңызға келген 4 таңбалы кодты енгізіңіз.
+        </p>
+
+        <form method="POST">
+            <input type="text" name="code" placeholder="----" style="text-align: center; font-size: 24px; letter-spacing: 5px; padding: 15px;" maxlength="4" required>
+            <button class="btn-black" style="margin-top: 20px;">КІРУ</button>
+        </form>
+
+        <a href="/login" style="display: block; margin-top: 20px; font-size: 12px; color: #888; text-decoration: underline;">Поштаны өзгерту</a>
+    </div>
+</div>
+
+{% endblock %}

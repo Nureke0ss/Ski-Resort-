@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-banner" style="background-image: url('{{ url_for('static', filename='admin_news.jpg') }}');">
+    <div class="banner-text">СІЗДІҢ КОРЗИНАҢЫЗ</div>
+</div>
+
+<div class="content-wrapper">
+
+    {% if products %}
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+            <tr style="border-bottom: 2px solid #000; text-align: left;">
+                <th style="padding: 10px;">Тауар</th>
+                <th>Бағасы</th>
+                <th>Әрекет</th>
+            </tr>
+            {% for product in products %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 15px; display: flex; align-items: center;">
+                    <img src="{{ url_for('static', filename='uploads/' + product.image) }}" style="width: 60px; height: 60px; object-fit: contain; margin-right: 15px; border: 1px solid #eee;">
+                    <div>
+                        <div style="font-weight: bold;">{{ product.name }}</div>
+                        <small style="color: #888;">{{ product.category }}</small>
+                    </div>
+                </td>
+                <td>{{ product.price }} ₸</td>
+                <td><a href="/remove_from_cart/{{ product.id }}" style="color: red; font-weight: bold; font-size: 12px;">X ӨШІРУ</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div style="display: flex; justify-content: flex-end; align-items: center; gap: 30px;">
+            <div style="font-size: 20px; font-weight: 900;">ЖАЛПЫ СОМА: {{ total }} ₸</div>
+            <a href="/checkout" class="btn-black" style="width: 250px; margin-top: 0;">ТӨЛЕМГЕ ӨТУ →</a>
+        </div>
+
+    {% else %}
+        <div style="text-align: center; padding: 50px; background: #f9f9f9;">
+            <h3>Корзина бос</h3>
+            <p>Жабдықтарды қарап көріңіз.</p>
+            <a href="/" class="btn-black" style="width: 200px; margin: 20px auto;">Дүкенге оралу</a>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

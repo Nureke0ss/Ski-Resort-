@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="login-background">
+    <div style="background: rgba(255,255,255,0.98); padding: 40px; border-radius: 4px; box-shadow: 0 30px 60px rgba(0,0,0,0.8); width: 100%; max-width: 700px;">
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h2 style="margin: 0; letter-spacing: 2px; font-size: 24px;">АВТОРИЗАЦИЯ</h2>
+            <p style="color: #888; font-size: 12px; margin-top: 5px;">Жүйеге кіру немесе тіркелу</p>
+        </div>
+
+        <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+
+            <div style="flex: 1; min-width: 250px;">
+                <h4 style="border-bottom: 2px solid #000; padding-bottom: 10px; margin-top: 0;">КІРУ</h4>
+                <form method="POST">
+                    <input type="hidden" name="action_type" value="login">
+                    <label style="font-size: 11px; font-weight: bold; color: #555;">EMAIL</label>
+                    <input type="email" name="email" placeholder="mail@example.com" required style="padding: 10px; font-size: 14px;">
+                    <button class="btn-black" style="margin-top: 10px; padding: 12px;">КОД ЖІБЕРУ</button>
+                </form>
+            </div>
+
+            <div style="flex: 1; min-width: 250px; border-left: 1px solid #eee; padding-left: 40px;">
+                <h4 style="color: #999; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-top: 0;">ТІРКЕЛУ</h4>
+                <form method="POST">
+                    <input type="hidden" name="action_type" value="register">
+
+                    <label style="font-size: 11px; font-weight: bold; color: #555;">АТЫ-ЖӨНІҢІЗ</label>
+                    <input type="text" name="name" placeholder="Есіміңіз" required style="padding: 10px; font-size: 14px; margin-bottom: 10px;">
+
+                    <label style="font-size: 11px; font-weight: bold; color: #555;">EMAIL</label>
+                    <input type="email" name="email" placeholder="mail@example.com" required style="padding: 10px; font-size: 14px;">
+
+                    <button class="btn-black" style="background: #fff; color: #000; border: 1px solid #000; margin-top: 10px; padding: 12px;">ТІРКЕЛУ</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

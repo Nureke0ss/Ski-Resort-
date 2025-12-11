@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    /* ПАНЕЛЬДЕРДІҢ СТИЛІ */
+    .admin-panel {
+        padding: 40px;
+        border: 1px solid #000;
+        background-size: cover; background-position: center;
+        color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+        border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); position: relative;
+    }
+    .admin-panel::before { content: ""; position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.5); z-index: 0; }
+    .admin-panel > * { position: relative; z-index: 1; }
+
+    .panel-product { background-image: url("{{ url_for('static', filename='admin_shop.jpg') }}"); }
+    .panel-trail { background-image: url("{{ url_for('static', filename='admin_mountain.jpg') }}"); }
+    .panel-news { background-image: url("{{ url_for('static', filename='admin_news.jpg') }}"); }
+
+    .admin-panel input, .admin-panel select, .admin-panel textarea {
+        background: rgba(255, 255, 255, 0.95); border: none; color: #000; font-weight: bold; width: 100%; padding: 12px; margin-top: 5px; box-sizing: border-box;
+    }
+    .admin-panel label { font-weight: 900; text-transform: uppercase; font-size: 11px; margin-top: 15px; display: block; letter-spacing: 1px; }
+    .admin-panel h3 { margin-top: 0; border-bottom: 3px solid #FFD600; display: inline-block; padding-bottom: 5px; }
+
+    /* EDIT TABLE STYLES */
+    .edit-input { width: 100%; padding: 8px; border: 1px solid #ddd; margin: 2px 0; font-size: 13px; }
+    .edit-btn { background: #FFD600; color: #000; border: none; padding: 8px 12px; cursor: pointer; font-weight: bold; margin-right: 5px; }
+    .delete-btn { background: red; color: #fff; border: none; padding: 8px 12px; cursor: pointer; font-weight: bold; }
+</style>
+
+<h1 style="margin-bottom: 30px; text-transform: uppercase; font-weight: 900;">Админ Басқару Панелі</h1>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px;">
+
+    <div class="admin-panel panel-product">
+        <h3>+ Тауар қосу</h3>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="add_product">
+            <label>Тауар аты:</label>
+            <input type="text" name="name" placeholder="Мысалы: Burton Snowboard" required>
+            <label>Категория:</label>
+            <select name="category">
+                <option value="Сноуборд">Сноуборд</option>
+                <option value="Шаңғы">Шаңғы</option>
+                <option value="Каска">Каска</option>
+            </select>
+            <label>Бағасы (₸):</label>
+            <input type="number" name="price" placeholder="5000" required>
+            <label>Суретін жүктеу:</label>
+            <input type="file" name="image" required style="padding: 10px; background: #fff;">
+            <button class="btn-black" style="background: #FFD600; color: #000; margin-top: 20px;">ҚОСУ</button>
+        </form>
+    </div>
+
+    <div class="admin-panel panel-trail">
+        <h3>+ Трасса қосу</h3>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="add_trail">
+            <label>Трасса аты:</label>
+            <input type="text" name="name" placeholder="Трасса аты" required>
+            <label>Қиындығы:</label>
+            <select name="difficulty">
+                <option value="Оңай (Жасыл)">Оңай (Жасыл)</option>
+                <option value="Орташа (Көк)">Орташа (Көк)</option>
+                <option value="Қиын (Қара)">Қиын (Қара)</option>
+            </select>
+            <label>Статусы:</label>
+            <select name="status">
+                <option value="Ашық">Ашық</option>
+                <option value="Жабық">Жабық</option>
+            </select>
+            <label>Трасса суреті (Карта):</label>
+            <input type="file" name="image" required style="padding: 10px; background: #fff;">
+            <button class="btn-black" style="background: #FFD600; color: #000; margin-top: 20px;">ТРАССАНЫ ҚОСУ</button>
+        </form>
+    </div>
+
+    <div class="admin-panel panel-news">
+        <h3>+ Жаңалық / Ескерту</h3>
+        <form method="POST">
+            <input type="hidden" name="action" value="add_news">
+            <label>Тақырып:</label>
+            <input type="text" name="title" placeholder="Тақырып" required>
+            <label>Мәтіні:</label>
+            <textarea name="content" rows="4" placeholder="Хабарландыру мәтіні..."></textarea>
+            <button class="btn-black" style="background: #FFD600; color: #000; margin-top: 20px;">ЖАРИЯЛАУ</button>
+        </form>
+    </div>
+</div>
+
+<hr style="margin: 60px 0; border-top: 1px solid #ddd;">
+
+<h3>Базаны басқару (Өзгерту / Өшіру)</h3>
+
+<div style="background: #fff; padding: 20px; border: 1px solid #000; overflow-x: auto;">
+    <h4 style="border-bottom: 2px solid #000; padding-bottom: 10px;">Барлық тауарлар:</h4>
+
+    <table style="width: 100%; border-collapse: collapse; min-width: 800px;">
+        <tr style="background: #f5f5f5; text-align: left;">
+            <th style="padding: 10px;">Сурет</th>
+            <th style="padding: 10px;">Аты</th>
+            <th style="padding: 10px;">Категория</th>
+            <th style="padding: 10px;">Бағасы (₸)</th>
+            <th style="padding: 10px;">Сурет ауыстыру</th>
+            <th style="padding: 10px;">Әрекет</th>
+        </tr>
+        {% for p in products %}
+        <tr style="border-bottom: 1px solid #eee;">
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="id" value="{{ p.id }}">
+
+                <td style="padding: 10px;">
+                    <img src="{{ url_for('static', filename='uploads/' + p.image) }}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                </td>
+                <td style="padding: 10px;">
+                    <input type="text" name="name" value="{{ p.name }}" class="edit-input">
+                </td>
+                <td style="padding: 10px;">
+                    <select name="category" class="edit-input">
+                        <option value="Сноуборд" {% if p.category == 'Сноуборд' %}selected{% endif %}>Сноуборд</option>
+                        <option value="Шаңғы" {% if p.category == 'Шаңғы' %}selected{% endif %}>Шаңғы</option>
+                        <option value="Каска" {% if p.category == 'Каска' %}selected{% endif %}>Каска</option>
+                    </select>
+                </td>
+                <td style="padding: 10px;">
+                    <input type="number" name="price" value="{{ p.price }}" class="edit-input" style="width: 80px;">
+                </td>
+                <td style="padding: 10px;">
+                    <input type="file" name="image" class="edit-input" style="font-size: 10px;">
+                </td>
+                <td style="padding: 10px; display: flex;">
+                    <button type="submit" name="action" value="update_product" class="edit-btn" title="Сақтау">💾</button>
+                    <button type="submit" name="action" value="delete_product" class="delete-btn" title="Өшіру">X</button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<h3 style="margin-top: 40px;">Келіп түскен тапсырыстар</h3>
+<div style="background: #fff; padding: 20px; border: 1px solid #000; overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; min-width: 600px;">
+        <thead>
+            <tr style="background: #000; color: #fff; text-transform: uppercase; font-size: 12px;">
+                <th style="padding: 15px;">№ ID</th>
+                <th style="padding: 15px;">Email</th>
+                <th style="padding: 15px;">Тауар</th>
+                <th style="padding: 15px;">Уақыт</th>
+                <th style="padding: 15px;">Төлем</th>
+                <th style="padding: 15px;">Қайтару уақыты</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 15px;">#{{ b.id }}</td>
+                <td style="padding: 15px;">{{ b.user_email }}</td>
+                <td style="padding: 15px;">{{ b.product_name }}</td>
+                <td style="padding: 15px;">{{ b.rent_hours }} сағат</td>
+                <td style="padding: 15px; color: green; font-weight: bold;">{{ b.total_price }} ₸</td>
+                <td style="padding: 15px; color: red;">
+                    {% if b.return_time %} {{ b.return_time.strftime('%d.%m | %H:%M') }} {% else %} - {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<br><br>
+{% endblock %}

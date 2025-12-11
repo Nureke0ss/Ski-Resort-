@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width: 800px; margin: 60px auto; padding: 40px; border: 3px solid #000; background: #fff;">
+
+    <div style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 30px;">
+        <div style="font-size: 60px; color: #00b800; margin-bottom: 10px;">✅</div>
+        <h1 style="text-transform: uppercase; margin: 0;">Тапсырыс расталды</h1>
+        <p style="color: #666;">Төмендегі ақпаратты сақтап алыңыз</p>
+    </div>
+
+    <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+
+        <div style="flex: 1; min-width: 300px;">
+            <h3 style="text-transform: uppercase; margin-top: 0;">Тапсырыс ақпараты:</h3>
+
+            <div style="background: #f9f9f9; padding: 20px; border: 1px dashed #aaa;">
+                <p style="margin: 10px 0;">
+                    <span style="color: #666;">Жалдау уақыты:</span><br>
+                    <b>{{ hours }} сағат</b>
+                </p>
+                <p style="margin: 10px 0;">
+                    <span style="color: #666;">Төленген сома:</span><br>
+                    <b>{{ total_paid }} ₸</b>
+                </p>
+
+                <div style="margin-top: 20px; background: #000; color: #fff; padding: 15px; text-align: center;">
+                    <div style="font-size: 12px; text-transform: uppercase; opacity: 0.8;">Тапсыру уақыты (Дедлайн):</div>
+                    <div style="font-size: 20px; font-weight: 900; margin-top: 5px;">
+                        {{ deadline.strftime('%d.%m.%Y | %H:%M') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="flex: 1; min-width: 300px;">
+            <h3 style="text-transform: uppercase; margin-top: 0; color: #d32f2f;">⚠️ Қолдану шарттары:</h3>
+
+            <ul style="font-size: 13px; line-height: 1.6; padding-left: 20px; color: #333;">
+                <li style="margin-bottom: 10px;">
+                    <b>Жабдықты қайтару:</b> Жабдық көрсетілген уақыттан (`{{ deadline.strftime('%H:%M') }}`) кешікпей өткізілуі тиіс.
+                </li>
+                <li style="margin-bottom: 10px;">
+                    <b>Кешігу айыппұлы:</b> Әрбір кешіккен сағат үшін <b style="color: red;">5 000 ₸</b> айыппұл алынады.
+                </li>
+                <li style="margin-bottom: 10px;">
+                    <b>Сыну/Жоғалу:</b> Жабдық сынған немесе жоғалған жағдайда, клиент оның толық нарықтық құнын өтеуге міндетті.
+                </li>
+                <li style="margin-bottom: 10px;">
+                    <b>Құжат:</b> Жабдықты алған кезде жеке куәлік немесе паспорт кепілге қалдырылады (немесе фотосуреті).
+                </li>
+            </ul>
+
+            <div style="font-size: 11px; color: #888; margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px;">
+                * Осы тапсырысты растау арқылы сіз курорттың барлық ережелерімен келісесіз.
+            </div>
+        </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="/" class="btn-black" style="display: inline-block; width: auto; padding-left: 50px; padding-right: 50px;">ТҮСІНІКТІ, БАСТЫ БЕТКЕ ОРАЛУ</a>
+    </div>
+</div>
+{% endblock %}
